@@ -196,88 +196,86 @@ I'm honest about the fact that 5 is a hypothesis, not a proven number. Tomorrow:
     week: "Week 1 — CardSnap",
     workingTitle: "GPT-4o as the grading brain.",
     titleOptions: [
-      "GPT-4o powers my card app — here's what it actually does",
-      "No photo scanner — just GPT-4o and a text box",
+      "I let GPT-4o grade a sports card. Here's what it actually does.",
+      "What's really happening when AI 'grades' your card",
       "GPT-4o is the brain of my app — and here's where it's shaky",
-      "Real analyze, real verdict: what GPT-4o does in CardSnap",
+      "Real scan, real verdict: AI grading, unedited",
       "The AI behind my card app — and the parts I don't trust yet",
     ],
-    hook: "GPT-4o is the brain behind CardSnap — but there's no camera and no photo scanner. You type the card name, pick the condition, and the model runs the worth-grading math. I'm going to run a real one, show you the verdict, and be straight about what I trust and what I don't.",
+    hook: "I let GPT-4o look at a sports card and tell me whether it's worth grading. I'm going to run a real scan, show you the verdict, and then show you exactly where the model gets shaky — because it does, and pretending otherwise would be the opposite of the point of this channel.",
     script: `[SCREEN-SHARE primary — CardSnap open, ready to scan]
 
-So CardSnap's verdict — the "worth grading or not" call — that's powered by GPT-4o. And I want to be clear up front, because the word "scan" is misleading: there is no camera in the app today. No photo upload. You type the card name, you pick the condition from a dropdown, and you hit Analyze. GPT-4o gets text, not an image. Today I want to demystify what that actually does, because "AI grades your card" sounds like magic and it is not magic. It's a few specific steps, and some of them are shaky.
+So CardSnap's verdict — the "worth grading or not" call — that's powered by GPT-4o. GPT-4o is OpenAI's multimodal model, which just means it can look at an image and reason about it, not just text. Today I want to demystify what that actually means, because "AI grades your card" sounds like magic and it is not magic. It's a few specific things, and some of them are shaky.
 
 Let me run a real one.
 
 [SHOW: scanning an actual card — pick a real card, scan it live]
 
-Okay — in the app this means I type something like "1986 Fleer Michael Jordan #57," pick Raw or Near Mint from the dropdown, and hit Analyze Card. That's what a "scan" is right now. No physical card required.
-
-So when I submit that, here's the chain of what happens, step by step.
+Okay. So when I submit this card, here's the chain of what happens, step by step.
 
 [SHOW a simple diagram or just narrate over the loading state]
 
-Step one: parse and confirm the card. GPT-4o reads the text you typed and tries to match it to a real card — player, year, set. On common cards with clear names, this is usually solid.
+Step one: identify the card. The model looks at the image and tries to read what it is — player, year, set, card number. This part is genuinely good. Modern multimodal models are strong at reading text and recognizing layouts. It nails the identification most of the time.
 
-Step two: condition — and this is important — you tell the app, not the AI. You pick Raw, Lightly Played, Near Mint, or Mint from the dropdown. The model does not inspect your card. If you pick Mint on a beat-up card, that's garbage in, garbage out. That's on the user, not the model.
-
-Step three, in parallel behind the scenes: the API also tries to pull eBay comps and PSA population data while GPT-4o runs. More on how reliable that is tomorrow.
+Step two: assess condition. This is where it gets interesting and where I want to be careful. The model is looking at corners, edges, centering, surface. A human grader uses a loupe and good lighting and years of training. The model is looking at one photo from someone's phone, possibly with glare, possibly slightly out of focus. So the condition read is an estimate. A rough one. I treat it as "rough condition band," not "this is a 9."
 
 [SHOW the verdict screen with the ROI / worth-grading output]
 
-Step four — the part that matters — the ROI verdict. GPT-4o returns estimated raw value, PSA 9 and 10 values, and a worth-grading yes or no with a short reason. The verdict isn't "what grade will this get." It's "given what this card sells for raw versus graded, is the spread big enough to justify twenty bucks and two months." That's a money question, and money questions are more forgiving than grade questions.
+Step three: the ROI verdict. This is the part that matters and the part I actually trust more than the condition read, and here's why. The verdict isn't really "what grade will this get." It's "given roughly what this card sells for raw, and roughly what it sells for graded, is the spread big enough to justify twenty dollars and two months." That's a money question, and money questions are more forgiving than grade questions. I don't need to nail PSA 9 versus PSA 10. I need to know if there's enough room between raw and graded that it's worth your while.
 
-Now — where is it shaky. I'll be honest about this.
+Now — where is it shaky. I promised I'd show you, so here it is.
 
 [SHOW a scan where the model is uncertain or wrong]
 
-One: the model is estimating prices from its training, not reading live sold listings off eBay in real time every time. eBay and PSA are wired in on the backend, but they often come back empty — wrong credentials, timeouts, scraping misses. So a lot of the number you see is still the model guessing.
+One: glare and bad photos wreck the condition estimate. Garbage photo in, garbage condition out. I'm working on guiding people to take better photos, but it's a real limitation today.
 
-Two: obscure cards. Jordan, Herbert, big rookies — the model has plenty to work with. Some weird regional parallel from 1991 with five sales? It'll still give you an answer, and that's actually a danger — it sounds confident either way.
+Two: obscure cards. For a big rookie card with tons of sales data, the comps are solid. For some weird regional parallel from 1991 with five recorded sales, the model is reasoning on thin air, and the verdict gets soft. It'll still give you an answer, and that's actually a danger — it sounds confident either way.
 
-Three: you pick the condition manually. There's no photo verification. The app trusts what you tell it.
+Three: the model does not actually know live market prices on its own. That's why the comps and the sales data matter — and that's exactly the integration that's still missing, which is tomorrow's video. Right now there's a gap between what the model assumes and what the market is actually doing this week.
 
 [SHOW GSC or usage data briefly]
 
-So the honest summary: card matching on clear names, usually solid. ROI framing — trustworthy enough because it's a money question, not a PSA grade. Condition — you provide it, not AI. Obscure cards and live-price gaps — still soft.
+So the honest summary: identification, strong. ROI framing, trustworthy because it's a money question not a grade question. Condition from a phone photo, rough. Obscure cards, soft. And the live-price gap is real.
 
-This is the thing I want you to take away. When someone tells you "AI does X," the useful question is never "does it work." It's "where does it break, and does the product survive those breaks." CardSnap survives because the promise is "worth grading?" not "we'll tell you PSA 10."
+This is the thing I want you to take away. When someone tells you "AI does X," the useful question is never "does it work." It's "where does it break, and does the product survive those breaks." CardSnap survives the breaks because the core promise — should you bother grading this — tolerates a rough condition read. If I'd promised exact grades, every one of these shaky spots would be a broken promise.
 
-Tomorrow: eBay and PSA are in the code — but they often return nothing. That's the honest "what's still broken" episode. Day three, done.`,
+Tomorrow, the two things actively blocking conversions: the eBay Browse API and PSA population data, neither of which is wired in yet. That's the "what's broken right now" episode. Day three, done.`,
     thumbnailText: "AI GRADED IT",
     thumbnailDirection:
-      "CardSnap analyze screen with a verdict on screen (worth grading yes/no). My face bottom-left looking at the screen skeptically. Teal accent. Top bar: 'GPT-4o BRAIN' or 'AI GRADED IT'. Same template — screen, not a physical card photo.",
-    youtubeDescription: `What's really happening when CardSnap uses GPT-4o? No camera — you type the card name, pick the condition, and the model returns a worth-grading verdict. I run a real analyze live and walk through what's solid (card matching, ROI math) and what's shaky (model-estimated prices, obscure cards, condition is user-picked).
+      "A sports card with a glowing scan overlay / bounding box, and a verdict bubble reading 'WORTH IT?' My face bottom-left looking at the screen skeptically. Teal scan-line effect. Top bar: 'AI GRADED IT'. Same template.",
+    youtubeDescription: `What's really happening when an app uses AI to "grade" your sports card? I run a real scan through CardSnap, show you GPT-4o's verdict step by step — identify, assess condition, ROI call — and then I show you exactly where the model gets shaky.
 
-20 years in IT, building AI SaaS solo and in public. No hype, just receipts — including the parts that aren't built yet (photo scan is roadmap, not today).
+20 years in IT, building AI SaaS solo and in public. No hype, just receipts — including the parts that don't work yet. The big takeaway: the useful question about any AI feature isn't "does it work," it's "where does it break, and does the product survive those breaks."
 
-The big takeaway: the useful question about any AI feature isn't "does it work," it's "where does it break, and does the product survive those breaks."
+Tomorrow: the two integrations blocking conversions right now (eBay Browse API + PSA pop data).
 
-Tomorrow: eBay + PSA are wired in but often return empty — what's actually blocking conversions.
+———
+🔗 Full build: [link to videos page]
+📬 Validation checklist: [newsletter link]
 
-#buildinpublic #ai #gpt4o #saas #sportscards #solofounder`,
+#buildinpublic #ai #gpt4o #saas #sportscards`,
     reposts: {
       tiktok:
-        "CardSnap uses GPT-4o — but there's NO photo scanner. You type the card name, pick condition, get a worth-grading verdict. Here's what's solid and what's shaky. 👇 #ai #sportscards #buildinpublic",
+        "I let GPT-4o grade a real sports card. It nailed the ID, the price call was solid — but here's where it gets shaky. 👇 #ai #sportscards #buildinpublic",
       linkedin:
-        "When someone says \"our product uses AI to do X,\" the useful question is never \"does it work.\" It's \"where does it break — and does the product survive those breaks?\"\n\nMy card app uses GPT-4o today — but not the way most people assume:\n• No camera, no photo scan — you type the card name and pick condition yourself\n• GPT-4o estimates raw vs graded values and returns worth-grading yes/no\n• eBay + PSA run in parallel on the backend, but often return empty\n• Obscure cards: model still sounds confident on thin data\n\nThe product survives because the promise is \"worth grading?\" not \"we'll tell you PSA 10.\" Building in public.",
+        "When someone says \"our product uses AI to do X,\" the useful question is never \"does it work.\" It's \"where does it break — and does the product survive those breaks?\"\n\nMy card app uses GPT-4o for the core verdict. Honest breakdown:\n• Card identification: strong. Multimodal models read text/layouts well.\n• ROI verdict (is it worth grading): trustworthy — because it's a money question, not an exact-grade question, and money questions are more forgiving.\n• Condition from a single phone photo: rough. Glare and focus wreck it.\n• Obscure cards with thin sales data: soft, and dangerously confident-sounding.\n\nThe product survives because the core promise tolerates a rough condition read. If I'd promised exact grades, every shaky spot would be a broken promise. Positioning protects you from your model's weaknesses. Building in public.",
       twitter:
-        "CardSnap + GPT-4o — no photo scanner.\n\nYou type the card. You pick condition. AI runs the ROI math.\n\nSolid: matching common cards, money question\nShaky: model guesses prices, obscure cards, YOU pick condition\n\nBuild the promise around what the model is good at 🧵",
+        "\"AI grades your card\" sounds like magic.\n\nIt's not. It's:\n1. Identify card — strong\n2. Estimate condition — rough\n3. Is the raw→graded spread worth $20 — trustworthy\n\nThe trick: build the promise around what the model is GOOD at 🧵",
     },
     hashtags: {
-      youtube: ["#buildinpublic", "#ai", "#gpt4o", "#saas", "#sportscards", "#solofounder"],
-      tiktok: ["#ai", "#sportscards", "#buildinpublic", "#saas", "#tech"],
-      linkedin: ["#ai", "#buildinpublic", "#saas", "#productstrategy"],
+      youtube: ["#buildinpublic", "#ai", "#gpt4o", "#saas", "#sportscards", "#machinelearning"],
+      tiktok: ["#ai", "#sportscards", "#buildinpublic", "#gpt4o", "#tech"],
+      linkedin: ["#ai", "#buildinpublic", "#productstrategy", "#saas"],
       twitter: ["#buildinpublic", "#ai", "#gpt4o"],
     },
     viralAngle:
-      "Honest MVP demo — 'no camera, just text in' — is contrarian in a space full of fake AI vision demos; founders trust the gap between pitch and product.",
+      "Showing an AI feature failing on camera — voluntarily — is rare and trust-building; the 'where it breaks' honesty is the hook in a space full of overclaiming AI demos.",
     seoKeywords: [
-      "gpt-4o saas example",
-      "ai sports card app",
-      "how ai pricing works",
-      "gpt-4o json output",
-      "worth grading calculator",
+      "gpt-4o image analysis",
+      "ai sports card grading",
+      "how ai grades cards",
+      "gpt-4o vision real example",
+      "ai card condition",
     ],
   },
 
